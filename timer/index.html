@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timer</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="timer.css">
+  <script src="../assets/theme.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1><a href="../">Simple Tools</a> / Timer</h1>
+      <div class="row">
+        <button id="sound" type="button"></button>
+        <button id="open-settings" type="button" aria-label="Settings">⚙️</button>
+      </div>
+    </header>
+
+    <section id="display" aria-live="off">
+      <svg id="analog" viewBox="-108 -108 216 216" role="img" aria-label="Analog clock">
+        <circle class="face" r="104"/>
+        <g id="dial"></g>
+        <g id="play" class="play" role="button" tabindex="0" aria-label="Start or pause">
+          <circle r="8"/>
+          <path class="icon-play" d="M-2.5 -4 L4 0 L-2.5 4Z"/>
+          <path class="icon-pause" d="M-3.2 -3.5h2v7h-2zM1.2 -3.5h2v7h-2z"/>
+        </g>
+      </svg>
+      <div id="digital" role="timer"></div>
+      <div id="alarm-actions" class="row">
+        <button id="stop-sound" type="button">Stop sound</button>
+        <button id="alarm-reset" class="primary" type="button">Reset</button>
+      </div>
+    </section>
+
+    <dialog id="dialog" aria-label="Settings">
+      <div class="row">
+        <button id="mode" type="button"></button>
+        <button id="theme" type="button"></button>
+        <label class="inline" title="Speed">
+          <span aria-hidden="true">⏩</span>
+          <select id="speed" aria-label="Speed">
+            <option value="1">×1</option>
+            <option value="10">×10</option>
+            <option value="100">×100</option>
+            <option value="1000">×1000</option>
+          </select>
+        </label>
+      </div>
+      <label>Size
+        <input id="size" type="range" min="0.3" max="1" step="0.05" value="1">
+      </label>
+      <form id="settings" class="row" aria-label="Duration">
+        <label>Hours <input id="h" type="number" min="0" max="24" value="1"></label>
+        <label>Min <input id="m" type="number" min="0" max="1440" value="0"></label>
+        <label>Sec <input id="s" type="number" min="0" max="86400" value="0"></label>
+      </form>
+      <div class="row">
+        <button type="button" data-adjust="-3600">-1h</button>
+        <button type="button" data-adjust="-900">-15m</button>
+        <button type="button" data-adjust="900">+15m</button>
+        <button type="button" data-adjust="3600">+1h</button>
+      </div>
+      <div class="row">
+        <button id="start" class="primary" type="button">Start</button>
+        <button id="reset" type="button">Reset</button>
+        <button id="restore" type="button">Restore</button>
+        <button id="close" type="button">Close</button>
+      </div>
+    </dialog>
+  </main>
+  <script src="timer.js"></script>
+</body>
+</html>

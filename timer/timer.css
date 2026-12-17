@@ -1,0 +1,96 @@
+body { padding: 0; }
+main { max-width: none; min-height: 100dvh; padding: 0; }
+header { position: fixed; top: 0; left: 0; right: 0; padding: 1rem 1.5rem; margin: 0; z-index: 1; }
+#display {
+  --scale: 1;
+  --dial-size: calc(min(100dvh, 100vw) * var(--scale));
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+#analog { cursor: pointer; display: none; height: var(--dial-size); max-width: 100%; }
+[data-view="analog"] #analog { display: block; }
+[data-view="analog"] #digital {
+  position: absolute;
+  top: calc(50% + var(--dial-size) * .1);
+  font-size: calc(var(--dial-size) * .07);
+  padding: .1em .4em;
+  background: var(--surface);
+  border-radius: .3em;
+}
+#digital {
+  font-variant-numeric: tabular-nums;
+  font-size: calc(min(20vw, 30dvh) * var(--scale));
+  font-weight: 600;
+  line-height: 1;
+}
+.ringing #digital { color: var(--accent); animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: .35; } }
+.face { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
+.wedge { fill: var(--accent); stroke: var(--surface); stroke-width: 1; }
+.tick.layer { stroke: #06021f; stroke-width: .8; }
+[data-until].elapsed { display: none; }
+.label.layer { fill: #fff; }
+.pill { stroke: #000; stroke-width: .8; }
+.track { opacity: .2; }
+.tick { stroke: var(--muted); stroke-width: 1; }
+.tick.major { stroke: var(--text); stroke-width: 2; }
+.label { fill: var(--text); font-size: 10px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+.play { cursor: pointer; }
+.play circle { fill: var(--text); }
+.play:hover circle { opacity: .85; }
+.play { outline: none; -webkit-tap-highlight-color: transparent; }
+.play:focus-visible circle { stroke: var(--surface); stroke-width: 2; }
+.play path { fill: var(--surface); }
+.icon-play, .icon-pause { display: none; }
+.flash.running .icon-play, .flash:not(.running) .icon-pause { display: inline; }
+.row { display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; margin: 0; }
+label { display: flex; flex-direction: column; font-size: .8rem; color: var(--muted); gap: .25rem; }
+input {
+  color: var(--text);
+  width: 4.5rem;
+  padding: .5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+}
+dialog {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  padding: 1.5rem;
+}
+dialog[open] {
+  position: fixed;
+  inset: auto 1rem 1rem auto;
+  margin: 0;
+  max-width: calc(100vw - 2rem);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+dialog label:has(input[type="range"]) { align-items: stretch; }
+input[type="range"] { width: 100%; padding: 0; accent-color: var(--accent); }
+#alarm-actions { display: none; position: absolute; bottom: 2rem; left: 0; right: 0; z-index: 1; }
+.ringing #alarm-actions { display: flex; }
+#alarm-actions { font-size: 1.25rem; }
+#alarm-actions button { font-size: 1em; padding: .6em 1.1em; }
+[data-view="analog"] #alarm-actions {
+  top: calc(50% + var(--dial-size) * .22);
+  bottom: auto;
+  font-size: clamp(.7rem, calc(var(--dial-size) * .028), 1.25rem);
+}
+select {
+  color: var(--text);
+  padding: .5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+}
+label.inline { flex-direction: row; align-items: center; gap: .25rem; font-size: 1rem; }
